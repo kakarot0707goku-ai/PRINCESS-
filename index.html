@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070516">
+<title>Anika — A Birthday Across the Stars</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070516;color:#fff;font-family:Georgia,serif}
+#sky{position:fixed;inset:0;width:100%;height:100%}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:7vh 7vw;opacity:0;visibility:hidden;transform:scale(1.06);transition:opacity 1.5s ease,transform 5s ease,visibility 1.5s;overflow:hidden}
+.scene.active{opacity:1;visibility:visible;transform:scale(1)}
+.scene:before{content:"";position:absolute;inset:-30%;background:radial-gradient(ellipse at 50% 45%,var(--glow, #853c9b44),transparent 48%);animation:nebula 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes nebula{to{transform:translate(4%,-3%) scale(1.15)}}
+.content{position:relative;z-index:2;width:min(850px,100%);text-shadow:0 3px 28px #080313;animation:floatIn 2s both}
+@keyframes floatIn{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:none}}
+.kicker{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#e2c6ff}
+h1{font-size:clamp(48px,12vw,112px);line-height:.94;margin:20px 0;color:#fff;letter-spacing:-.055em}
+h2{font-size:clamp(32px,7vw,66px);line-height:1.04;margin:18px 0;color:#ffe1f1}
+p{font-size:clamp(17px,2.6vw,24px);line-height:1.65;color:#f1e6fa;margin:16px auto;max-width:740px}
+.pink{color:#ffacd5;text-shadow:0 0 22px #ff68b4}
+.sub{font:11px system-ui,sans-serif;letter-spacing:.2em;color:#c4b2d8;text-transform:uppercase}
+.cta{position:absolute;z-index:20;bottom:28px;left:50%;transform:translateX(-50%);border:1px solid #ffd1eb88;background:#ffffff14;color:white;padding:13px 21px;border-radius:30px;font:600 11px system-ui,sans-serif;letter-spacing:.15em;backdrop-filter:blur(8px);cursor:pointer}
+.cta:hover{background:#ff79b533}
+.progress{position:absolute;z-index:30;top:0;left:0;height:3px;background:linear-gradient(90deg,#ff7bbd,#c4a5ff);width:0}
+.counter{position:absolute;z-index:30;right:20px;top:18px;font:10px system-ui,sans-serif;letter-spacing:.2em;color:#d9c6ed}
+.sceneNum{font:10px system-ui,sans-serif;letter-spacing:.35em;color:#d8b9f4}
+.planet{width:min(58vw,310px);aspect-ratio:1;border-radius:50%;margin:25px auto;background:radial-gradient(circle at 34% 28%,#fff8 0 1%,#ffc4e8 3%,#ed78c2 12%,#9957be 35%,#39245f 62%,#100c2c 77%);box-shadow:inset -24px -22px 55px #050311,0 0 55px #f78bd866,0 0 130px #8d63ed55;position:relative;animation:planetPulse 5s ease-in-out infinite}
+.planet:before,.planet:after{content:"";position:absolute;left:-17%;top:38%;width:134%;height:30%;border:2px solid #f5d5ffbb;border-radius:50%;transform:rotate(-19deg);box-shadow:0 0 14px #f1b9ff88}
+.planet:after{left:-7%;top:42%;width:114%;height:22%;border-color:#a9a0ff99;transform:rotate(17deg)}
+@keyframes planetPulse{50%{filter:brightness(1.22);box-shadow:inset -24px -22px 55px #050311,0 0 85px #f78bd899,0 0 150px #8d63ed77}}
+.bigheart{font-size:clamp(100px,24vw,220px);line-height:1;color:#ff83bf;filter:drop-shadow(0 0 18px #ff56ac) drop-shadow(0 0 55px #bd69ff);animation:heartbeat 1.8s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.word{display:block;min-height:1.5em}
+.type{border-right:2px solid #ffb4d9;padding-right:5px;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.orbit{position:relative;width:min(75vw,440px);aspect-ratio:1;margin:20px auto}
+.orbit .core{position:absolute;inset:29%;border-radius:50%;background:radial-gradient(circle,#fff,#ff9dd1 20%,#9b5bce 60%,#20123f);box-shadow:0 0 70px #fa91cf}
+.orbit .ring{position:absolute;inset:5%;border:1px solid #d9c5ff99;border-radius:50%;transform:rotateX(65deg) rotate(-25deg);box-shadow:0 0 20px #b49cff55}
+.orbit .dot{position:absolute;width:17px;height:17px;left:50%;top:0;border-radius:50%;background:#fff1b9;box-shadow:0 0 25px #fff}
+.petal{position:fixed;z-index:5;top:-30px;pointer-events:none;color:#ff9dcc;filter:drop-shadow(0 0 8px #ff6db8);animation:fall var(--dur) linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:.1}}
+.flash{position:absolute;inset:0;background:white;opacity:0;pointer-events:none;z-index:10}
+.flash.go{animation:flash .9s}
+@keyframes flash{0%{opacity:0}30%{opacity:.8}100%{opacity:0}}
+.fadeText{animation:fadeText 2.5s both}
+@keyframes fadeText{from{opacity:0;letter-spacing:.4em;filter:blur(8px)}to{opacity:1;letter-spacing:normal;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div class="progress" id="progress"></div><div class="counter" id="counter">01 / 06</div><div class="flash" id="flash"></div>
+
+<section class="scene active" style="--glow:#8c4aab66" data-time="8000">
+ <div class="content">
+  <div class="kicker">Somewhere between a thousand stars...</div>
+  <div class="planet"></div>
+  <div class="kicker">A whole universe has one favourite person</div>
+  <h1 class="fadeText">ANIKA<span class="pink">.</span></h1>
+  <p class="sub">Tonight, this little universe is yours.</p>
+ </div>
+</section>
+
+<section class="scene" style="--glow:#a83f8866" data-time="8500">
+ <div class="content">
+  <div class="kicker">The stars have been waiting to say this</div>
+  <div class="bigheart">♥</div>
+  <h1>Happy Birthday<br><span class="pink">my Anika</span></h1>
+  <p>A day for the girl who makes ordinary moments feel like magic.</p>
+ </div>
+</section>
+
+<section class="scene" style="--glow:#6e54bd66" data-time="10000">
+ <div class="content">
+  <div class="kicker">If the universe could speak...</div>
+  <div class="orbit"><div class="ring"></div><div class="dot"></div><div class="core"></div></div>
+  <h2 class="word"><span id="typed" class="type"></span></h2>
+  <p>You are not just another person in this world. You are a beautiful part of mine.</p>
+ </div>
+</section>
+
+<section class="scene" style="--glow:#a64d9366" data-time="11000">
+ <div class="content">
+  <div class="kicker">A little truth from my heart</div>
+  <h2>There are a million things I adore about you.</h2>
+  <p class="fadeText">Your smile. Your heart. Your little ways. The things you might not even notice about yourself.</p>
+  <p class="pink">You don't have to be perfect to be precious to me. Just being you is more than enough.</p>
+  <div class="bigheart" style="font-size:clamp(65px,15vw,125px)">♡</div>
+ </div>
+</section>
+
+<section class="scene" style="--glow:#514aa066" data-time="11000">
+ <div class="content">
+  <div class="kicker">A promise beneath these endless stars</div>
+  <h2>I can't promise every day will be perfect...</h2>
+  <p>But I can promise to keep choosing kindness, honesty, patience and care.</p>
+  <p>To celebrate your brightest days, listen through the difficult ones, and remind you that your dreams matter.</p>
+  <p class="pink">You deserve a love that feels safe, gentle and true.</p>
+ </div>
+</section>
+
+<section class="scene" style="--glow:#a54d9b77" data-time="12000">
+ <div class="content">
+  <div class="kicker">And now, one last wish...</div>
+  <div class="planet"></div>
+  <h1 class="fadeText">Happy Birthday,<br><span class="pink">Anika ♥</span></h1>
+  <p>May life return to you every bit of happiness you bring into this world.</p>
+  <p class="sub">You are loved more than these words can ever say.</p>
+  <button class="cta" style="position:relative;left:auto;bottom:auto;transform:none" onclick="replay()">WATCH AGAIN ↻</button>
+ </div>
+</section>
+
+<button class="cta" id="next" onclick="nextScene()">TAP TO CONTINUE ✦</button>
+<script>
+(function(){
+const scenes=[...document.querySelectorAll('.scene')],progress=document.getElementById('progress'),counter=document.getElementById('counter'),flash=document.getElementById('flash'),next=document.getElementById('next');
+let index=0,timer=null,started=false;
+function show(n){
+ index=(n+scenes.length)%scenes.length;
+ scenes.forEach((s,i)=>s.classList.toggle('active',i===index));
+ counter.textContent=String(index+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
+ progress.style.transition='none';progress.style.width='0%';
+ requestAnimationFrame(()=>{progress.style.transition='width '+(Number(scenes[index].dataset.time)/1000)+'s linear';progress.style.width='100%'});
+ flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');
+ next.textContent=index===scenes.length-1?'REPLAY THE MAGIC ↻':'TAP TO CONTINUE ✦';
+ clearTimeout(timer);timer=setTimeout(()=>show(index+1),Number(scenes[index].dataset.time));
+ if(index===2)typeMessage();
+}
+function typeMessage(){
+ const el=document.getElementById('typed');if(!el)return;
+ const msg='You make my world brighter.';
+ el.textContent='';let i=0;const step=()=>{if(i<msg.length&&index===2){el.textContent+=msg.charAt(i++);setTimeout(step,100)}};step();
+}
+window.nextScene=function(){clearTimeout(timer);show(index+1)};
+window.replay=function(){clearTimeout(timer);show(0)};
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){const d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(230,Math.floor(w/4))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.2,a:Math.random(),v:Math.random()*.008+.002}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{s.a+=s.v;if(s.a>1||s.a<.15)s.v*=-1;ctx.globalAlpha=s.a;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+function petal(){const p=document.createElement('span');p.className='petal';p.textContent=['✦','♥','✧','♡'][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*22)+'px';p.style.setProperty('--dur',(7+Math.random()*8)+'s');p.style.setProperty('--drift',(Math.random()*180-90)+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),16000)}
+setInterval(petal,450);
+show(0);
+})();
+</script>
+</body>
+</html>
